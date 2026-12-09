@@ -216,7 +216,7 @@ function CustomList({
 const newGoal = (type: GoalType): Goal => ({ id: crypto.randomUUID(), type, name: '', targetAmount: 0, targetDate: '', flexibility: 'Flexible' })
 
 export default function Onboarding() {
-  const { user, profile, saveProfile } = useProfile()
+  const { user, profile, saveProfile, logout } = useProfile()
   const navigate = useNavigate()
   const editing = !!profile
 
@@ -395,9 +395,13 @@ export default function Onboarding() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-lg font-extrabold tracking-widest text-brand-600">KAIROS</div>
             <div className="flex items-center gap-4">
-              {editing && (
-                <button type="button" onClick={() => navigate('/')} className="text-xs font-semibold text-slate-500 hover:text-red-500">
+              {editing ? (
+                <button type="button" onClick={() => navigate('/')} className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-red-400 hover:text-red-500">
                   Cancel
+                </button>
+              ) : (
+                <button type="button" onClick={logout} className="text-xs font-semibold text-slate-500 hover:text-red-500">
+                  Log out
                 </button>
               )}
               <div className="text-right text-xs font-semibold text-slate-500">
