@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
- --font-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
   --color-brand-500: #6366f1;
   --color-brand-600: #4f46e5;
   --color-accent-400: #22d3ee;
@@ -13,19 +13,14 @@ body {
   min-width: 320px;
   overflow-x: hidden;
   font-family: var(--font-sans);
-  background:
-    radial-gradient(900px 500px at 100% 0%, rgba(99, 102, 241, 0.12), transparent 60%),
-    radial-gradient(700px 400px at 0% 100%, rgba(34, 211, 238, 0.10), transparent 60%),
-    #f4f6fb;
+  background: #f5f7fb;
   color: #0f172a;
 }
 
 .card {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(15, 23, 42, 0.06);
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
   border-radius: 1rem;
-  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
 }
 
 button,
