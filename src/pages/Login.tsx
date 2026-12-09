@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useSearchParams} from 'react-router-dom'
 import { Mail, Lock, User, Eye, EyeOff } from 'lucide-react'
 import Logo from '../components/Logo'
+import { signIn, signUp } from '../lib/auth'
 
 export default function Login({ onAuth }: { onAuth: (name: string, email: string) => void }) {
  const [params] = useSearchParams()
@@ -14,15 +15,19 @@ export default function Login({ onAuth }: { onAuth: (name: string, email: string
   const [error, setError] = useState('')
   
 
-  const submit = (e: React.FormEvent) => {
+    const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (mode === 'signup' && !name.trim()) return setError('Enter your full name.')
     if (!/^\S+@\S+\.\S+$/.test(email)) return setError('Enter a valid email.')
     if (password.length < 6) return setError('Password must be at least 6 characters.')
     if (mode === 'signup' && password !== confirm) return setError('Passwords do not match.')
     setError('')
-    onAuth(name.trim() || email.split('@')[0], email)
-    
+    try {
+      const user = mode === 'signup' ? await signUp(name.trim(), email, password) : await signIn(email, password)
+      onAuth(user.name, user.email)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong. Try again.')
+    }
   }
 
   const field =

@@ -1,3 +1,4 @@
+
 export default function Logo({
   size = 52, light = false, showText = true, tagline = true,
 }: { size?: number; light?: boolean; showText?: boolean; tagline?: boolean }) {
